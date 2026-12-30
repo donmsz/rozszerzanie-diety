@@ -1,0 +1,40 @@
+@import 'tailwindcss';
+
+:root {
+  --bg: #f3f5f4; --card: #fff; --ink: #17211d; --mute: #55635d; --line: #d5ddd9; --soft: #e8eeeb;
+  --accent: #1f7a5c; --on-accent: #fff; --new: #8f4d08; --new-bg: #fdeed9; --bad: #a92d2d; --bad-bg: #fbe6e4;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121715; --card: #1b2320; --ink: #e8eeeb; --mute: #9fafa8; --line: #33403b; --soft: #27312d;
+    --accent: #6fcfab; --on-accent: #0f1b16; --new: #f5bd7c; --new-bg: #3a2b18; --bad: #ff9d95; --bad-bg: #402120;
+  }
+}
+@theme inline {
+  --color-bg: var(--bg); --color-card: var(--card); --color-ink: var(--ink); --color-mute: var(--mute);
+  --color-line: var(--line); --color-soft: var(--soft); --color-accent: var(--accent); --color-on-accent: var(--on-accent);
+  --color-new: var(--new); --color-new-bg: var(--new-bg); --color-bad: var(--bad); --color-bad-bg: var(--bad-bg);
+}
+@layer base {
+  html { color-scheme: light dark; -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--ink); font-family: system-ui, sans-serif; line-height: 1.5; }
+  h1, h2, h3 { text-wrap: balance; }
+  button, summary, label:has(input) { cursor: pointer; }
+  button:disabled { cursor: default; opacity: .5; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  input[type='checkbox'] { accent-color: var(--accent); width: 1.4rem; height: 1.4rem; flex: none; }
+}
+@layer components {
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 2.75rem; padding: .4rem .9rem; border-radius: 8px; border: 1px solid var(--line); background: var(--card); font-weight: 550; }
+  .btn:hover:not(:disabled) { border-color: var(--accent); }
+  .btn-main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .btn-text { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.5rem; color: var(--accent); font-weight: 550; font-size: .9rem; }
+  .btn-text:hover { text-decoration: underline; }
+  /* 16 px, żeby iOS nie powiększał strony po dotknięciu pola. */
+  .field { width: 100%; min-height: 2.75rem; padding: .45rem .7rem; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 1rem; }
+  .tag { display: inline-block; padding: .05rem .5rem; border-radius: 5px; font-size: .8rem; font-weight: 600; background: var(--soft); color: var(--mute); }
+  .tag-new { background: var(--new-bg); color: var(--new); }
+  .tag-iron { color: var(--accent); }
+  .tag-bad { background: var(--bad-bg); color: var(--bad); }
+}
